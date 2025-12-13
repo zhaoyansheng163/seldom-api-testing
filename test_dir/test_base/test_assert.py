@@ -16,31 +16,27 @@ class TestAssert(seldom.TestCase):
         """
         JSON data assertion.
         """
-        self.get("/get")
+        self.get("/posts/1")
         self.assertStatusCode(200)
-        assert_data = {"headers": {"Host": "httpbin.org", "User-Agent": "python-requests/2.26.0"}}
-        self.assertJSON(assert_data, exclude=["headers", "user-agent"])  # exclude 过滤掉 json中的部分字段。
+        assert_data = {"userId": 1, "id": 1}
+        self.assertJSON(assert_data)
 
     def test_schema_assert(self):
         """
         json-schema assertion.
         """
-        self.get("/get")
+        self.get("/posts/1")
         self.assertStatusCode(200)
         # 数据校验
         schema = {
             "type": "object",
             "properties": {
-                "headers": {
-                    "Host": "httpbin.org",
-                    "User-Agent": "python-requests/2.22.0"
-                },
-                "origin": {"type": "string"},
-                "url": {
-                    "type": "string",
-                    "minLength": 20
-                }
+                "userId": {"type": "number"},
+                "id": {"type": "number"},
+                "title": {"type": "string"},
+                "body": {"type": "string"}
             },
+            "required": ["userId", "id", "title", "body"]
         }
         self.assertSchema(schema)
 
@@ -48,10 +44,9 @@ class TestAssert(seldom.TestCase):
         """
         JMESPath assertion.
         """
-        payload = {"foot": "bread"}
-        self.get('/get', params=payload)
-        self.assertPath("args.foot", "bread")
+        self.get('/posts/1')
+        self.assertPath("id", 1)
 
 
 if __name__ == '__main__':
-    seldom.main(debug=True, base_url="https://httpbin.org")
+    seldom.main(debug=True, base_url="https://jsonplaceholder.typicode.com")

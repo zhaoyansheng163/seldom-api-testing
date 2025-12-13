@@ -13,32 +13,31 @@ class TestRequest(seldom.TestCase):
         """
         test put request
         """
-        self.put('/put', data={'key': 'value'})
+        self.put('/posts/1', json={'id': 1, 'title': 'foo', 'body': 'bar', 'userId': 1})
         self.assertStatusCode(200)
 
     def test_post_method(self):
         """
         test post request
         """
-        self.post('/post', data={'key':'value'})
-        self.assertStatusCode(200)
+        self.post('/posts', json={'title': 'foo', 'body': 'bar', 'userId': 1})
+        self.assertStatusCode(201)
 
     def test_get_method(self):
         """
         test get request
         """
-        payload = {'key1': 'value1', 'key2': 'value2'}
-        self.get("/get", params=payload)
+        self.get("/posts")
         self.assertStatusCode(200)
 
     def test_delete_method(self):
         """
         test delete request
         """
-        self.delete('/delete')
+        self.delete('/posts/1')
         self.assertStatusCode(200)
 
 
 if __name__ == '__main__':
-    seldom.main(debug=True, base_url="https://httpbin.org")
+    seldom.main(debug=True, base_url="https://jsonplaceholder.typicode.com")
 

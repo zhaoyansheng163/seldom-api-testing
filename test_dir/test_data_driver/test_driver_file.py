@@ -10,7 +10,7 @@ class FileDataTest(seldom.TestCase):
         """
         used file_data test
         """
-        self.get("/get", params={firstname: lastname})
+        self.get(f"/users?{firstname}={lastname}")
         self.assertStatusCode(200)
 
     @file_data("test_data/json_data.json", key="login")
@@ -18,7 +18,7 @@ class FileDataTest(seldom.TestCase):
         """
         used file_data test
         """
-        self.get("/get", params={username: password})
+        self.get(f"/users?{username}={password}")
         self.assertStatusCode(200)
 
     @file_data("test_data/yaml_data.yaml", key="name")
@@ -26,7 +26,7 @@ class FileDataTest(seldom.TestCase):
         """
         used file_data test
         """
-        self.get("/get", params={firstname: lastname})
+        self.get(f"/users?{firstname}={lastname}")
         self.assertStatusCode(200)
 
     @file_data("test_data/yaml_data.yaml", key="login")
@@ -34,7 +34,7 @@ class FileDataTest(seldom.TestCase):
         """
         used file_data test
         """
-        self.get("/get", params={username: password})
+        self.get(f"/users?{username}={password}")
         self.assertStatusCode(200)
 
     @file_data("test_data/csv_data.csv", line=2)
@@ -42,7 +42,7 @@ class FileDataTest(seldom.TestCase):
         """
         used file_data test
         """
-        self.get("/get", params={firstname: lastname})
+        self.get(f"/users?{firstname}={lastname}")
         self.assertStatusCode(200)
 
     @file_data("test_data/excel_data.xlsx", sheet="Sheet1", line=2)
@@ -50,9 +50,9 @@ class FileDataTest(seldom.TestCase):
         """
         used file_data test
         """
-        self.get("/get", params={firstname: lastname})
+        self.get(f"/users?{firstname}={lastname}")
         self.assertStatusCode(200)
 
 
 if __name__ == '__main__':
-    seldom.main(debug=True, base_url="https://httpbin.org")
+    seldom.main(debug=True, base_url="https://jsonplaceholder.typicode.com")

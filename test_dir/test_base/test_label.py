@@ -15,7 +15,7 @@ class TestLabel(seldom.TestCase):
         """
         PUT请求
         """
-        self.put('/put', data={'key': 'value'})
+        self.put('/posts/1', json={'id': 1, 'title': 'foo', 'body': 'bar', 'userId': 1})
         self.assertStatusCode(200)
 
     @label("post")
@@ -23,25 +23,24 @@ class TestLabel(seldom.TestCase):
         """
         POST请求
         """
-        self.post('/post', data={'key':'value'})
-        self.assertStatusCode(200)
+        self.post('/posts', data={'title': 'foo', 'body': 'bar', 'userId': 1})
+        self.assertStatusCode(201)
 
     @data([
-        ("case_one", "value1"),
-        ("case_two", "value2"),
-        ("case_three", "value3"),
+        ("case_one", "1"),
+        ("case_two", "2"),
+        ("case_three", "3"),
     ])
     @label("get")
     def test_get_method(self, _, value):
         """
         GET请求，参数化
         """
-        payload = {'key': value}
-        self.get("/get", params=payload)
+        self.get(f"/posts/{value}")
         self.assertStatusCode(200)
 
 
 
 if __name__ == '__main__':
-    seldom.main(debug=True, base_url="https://httpbin.org")
+    seldom.main(debug=True, base_url="https://jsonplaceholder.typicode.com")
 

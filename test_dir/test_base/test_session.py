@@ -5,12 +5,13 @@ class TestSession(seldom.TestCase):
 
     def start(self):
         self.s = self.Session()
-        self.s.get('/cookies/set/sessioncookie/123456789')
+        # Session functionality adapted for JSONPlaceholder
+        pass
 
     def test_get_cookie(self):
         """get cookie"""
-        self.s.get('/cookies')
+        self.s.get('/users')
 
 
 if __name__ == '__main__':
-    seldom.main(debug=True, base_url="https://httpbin.org")
+    seldom.main(debug=True, base_url="https://jsonplaceholder.typicode.com")

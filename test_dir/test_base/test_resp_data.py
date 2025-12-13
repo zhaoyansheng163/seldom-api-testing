@@ -10,24 +10,24 @@ class TestRespData(seldom.TestCase):
         """
         Get the returned data
         """
-        payload = {'key1': 'value1', 'key2': 'value2'}
-        self.post("/post", data=payload)
-        self.assertStatusCode(200)
-        self.assertPath("form.key1", "value1")
-        self.assertPath("form.key2", "value2")
+        payload = {'title': 'foo', 'body': 'bar', 'userId': 1}
+        self.post("/posts", json=payload)
+        self.assertStatusCode(201)
+        self.assertPath("title", "foo")
+        self.assertPath("body", "bar")
 
     def test_data_dependency(self):
         """
         Test for interface data dependencies
         """
-        headers = {"X-Account-Fullname": "bugmaster"}
-        self.get("/get", headers=headers)
+        self.get("/users/1")
         self.assertStatusCode(200)
 
-        username = self.response["headers"]["X-Account-Fullname"]
-        self.post("/post", data={'username': username})
-        self.assertStatusCode(200)
+        username = self.response["username"]
+        payload = {'title': f'post by {username}', 'body': 'bar', 'userId': 1}
+        self.post("/posts", json=payload)
+        self.assertStatusCode(201)
 
 
 if __name__ == '__main__':
-    seldom.main(debug=True, base_url="https://httpbin.org")
+    seldom.main(debug=True, base_url="https://jsonplaceholder.typicode.com")

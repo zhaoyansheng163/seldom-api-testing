@@ -16,10 +16,10 @@ class TestDDT(seldom.TestCase):
         """
         Data-Driver Tests
         """
-        payload = {key: value}
-        self.post("/post", data=payload)
-        self.assertStatusCode(200)
-        self.assertEqual(self.response["form"][key], value)
+        payload = {"title": key, "body": value, "userId": 1}
+        self.post("/posts", json=payload)
+        self.assertStatusCode(201)
+        self.assertEqual(self.response["title"], key)
 
     @data([
         {"name": "case1", "username": "user1", "password": "abc123"},
@@ -30,10 +30,11 @@ class TestDDT(seldom.TestCase):
         """
         Data-Driver Tests
         """
-        self.post("/post", data={username: password})
-        self.assertStatusCode(200)
-        self.assertEqual(self.response["form"][username], password)
+        payload = {"title": username, "body": password, "userId": 1}
+        self.post("/posts", json=payload)
+        self.assertStatusCode(201)
+        self.assertEqual(self.response["title"], username)
 
 
 if __name__ == '__main__':
-    seldom.main(debug=True, base_url="https://httpbin.org")
+    seldom.main(debug=True, base_url="https://jsonplaceholder.typicode.com")
