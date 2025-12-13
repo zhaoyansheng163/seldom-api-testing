@@ -20,7 +20,7 @@ def base_url():
     http test
     api base url
     """
-    return "https://httpbin.org"
+    return "https://jsonplaceholder.typicode.com"
 
 
 def title():
